@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>蔡美林 · 个人页面 | 淡蓝简约</title>
+    <style>
+        /* ========== 全局重置与基调 — 淡蓝·高级简约 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e9f2f9;   /* 极浅灰蓝，呼吸感背景 */
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            color: #1f2a3f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+            margin: 0;
+        }
+
+        /* 主卡片 — 通透磨砂白，高级留白 */
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(2px);
+            border-radius: 36px;
+            box-shadow: 0 18px 40px -12px rgba(0, 40, 70, 0.18), 0 6px 18px rgba(0, 20, 30, 0.04);
+            padding: 2.8rem 2.8rem 3.2rem 2.8rem;
+            border: 1px solid rgba(173, 204, 230, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        /* 头部区域：姓名 + 极简描述 */
+        .name-title {
+            margin-bottom: 2.5rem;
+        }
+
+        .name {
+            font-size: 3.2rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: #173042;
+            line-height: 1.1;
+            margin-bottom: 0.3rem;
+            font-family: 'Inter', 'SF Pro Display', serif;
+            font-weight: 350;
+        }
+
+        .sub {
+            font-size: 1.1rem;
+            font-weight: 350;
+            color: #597a9f;
+            border-bottom: 1px solid #c6dceb;
+            padding-bottom: 1rem;
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* 两列核心布局: 左边图片区 + 右边简介 */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            gap: 2.5rem;
+            align-items: start;
+            margin-bottom: 2.5rem;
+        }
+
+        /* ========= 图片区域 (预留位置，未被替换) ========= */
+        .image-area {
+            background-color: #dbeafe;
+            border-radius: 28px;
+            box-shadow: inset 0 2px 8px rgba(71, 115, 150, 0.08), 0 12px 24px -16px rgba(26, 67, 113, 0.2);
+            aspect-ratio: 1 / 1.2;
+            width: 100%;
+            border: 1px solid rgba(141, 184, 214, 0.4);
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            display: block;
+            transition: transform 0.3s ease;
+            border-radius: 28px;
+        }
+
+        .image-area:hover {
+            transform: scale(1.01);
+            box-shadow: 0 22px 30px -16px #1d4d6e40;
+            border-color: rgba(120, 172, 210, 0.6);
+        }
+
+        .image-area:hover .profile-image {
+            transform: scale(1.02);
+        }
+
+        /* 右侧简介文字区域 */
+        .bio {
+            display: flex;
+            flex-direction: column;
+            gap: 1.6rem;
+        }
+
+        .bio-section {
+            background: transparent;
+            border-bottom: 1px solid #cae0ed;
+            padding-bottom: 1rem;
+        }
+
+        .bio-section:last-of-type {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            font-weight: 400;
+            color: #6b8db0;
+            margin-bottom: 0.5rem;
+        }
+
+        .bio-text {
+            font-size: 1rem;
+            font-weight: 340;
+            color: #1c3349;
+            line-height: 1.6;
+        }
+
+        .bio-text strong {
+            font-weight: 470;
+            color: #1f3a55;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 0.8rem;
+            margin-top: 0.2rem;
+        }
+
+        .tag {
+            background: rgba(189, 217, 240, 0.4);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 340;
+            color: #2d5277;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(2px);
+        }
+
+        .signature-quote {
+            font-style: italic;
+            font-size: 0.95rem;
+            padding-left: 1rem;
+            border-left: 3px solid #b2cfec;
+            color: #3a5d7e;
+            font-weight: 300;
+            margin-top: 0.2rem;
+        }
+
+        /* ========= 新增视频区块：位于简介下方，独立区域，不干扰图片 ========= */
+        .video-section {
+            margin-top: 1rem;
+            border-top: 1px solid #d4e2f0;
+            padding-top: 2rem;
+        }
+
+        .video-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .video-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400;
+            color: #6f94b5;
+            background: rgba(215, 232, 245, 0.6);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+        }
+
+        .video-note {
+            font-size: 0.75rem;
+            color: #7c9abb;
+        }
+
+        /* 视频容器 — 响应式16:9，圆角，轻盈阴影 */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 比例 */
+            height: 0;
+            border-radius: 24px;
+            overflow: hidden;
+            background-color: #cbdde9;
+            box-shadow: 0 12px 24px -14px rgba(35, 70, 100, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 24px;
+        }
+
+        /* 底部脚注 */
+        .footer-note {
+            margin-top: 2.5rem;
+            text-align: right;
+            font-size: 0.8rem;
+            color: #8daac5;
+            letter-spacing: 0.3px;
+            border-top: 1px solid #d1e2f0;
+            padding-top: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* 响应式 */
+        @media (max-width: 750px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
+            .image-area {
+                max-width: 340px;
+                margin: 0 auto;
+                width: 100%;
+            }
+            .container {
+                padding: 2rem 1.5rem;
+            }
+            .name {
+                font-size: 2.5rem;
+            }
+            .video-section {
+                margin-top: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .image-area {
+                max-width: 260px;
+            }
+            .video-label {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+    <!-- 姓名区域 -->
+    <div class="name-title">
+        <h1 class="name">蔡美林</h1>
+        <div class="sub">MEILIN CAI · 视觉与思感</div>
+    </div>
+
+    <!-- 图文区域：图片位置保留 + 右侧简介 -->
+    <div class="profile-grid">
+        <!-- 图片区域（完全保留，未替换） -->
+        <div class="image-area" aria-label="蔡美林个人照片位置">
+            <!-- 图片路径沿用之前的本地地址，预留图片展示 -->
+            <img src="file:///Users/xiaolin/Desktop/个人网页/林.jpg"
+                 alt="蔡美林肖像"
+                 class="profile-image"
+                 onerror="this.style.opacity='0.6'; this.alt='图片路径待更新';">
+        </div>
+
+        <!-- 右侧简介内容 -->
+        <div class="bio">
+            <div class="bio-section">
+                <div class="section-label">简 · 介</div>
+                <div class="bio-text">
+                    蔡美林，跨领域设计思考者。生于山海之间，长于晨露之际。<br>
+                    相信秩序里的灵动，理性中的诗意。以视觉语言梳理复杂，<strong>在淡蓝的静谧中寻找共鸣</strong>。
+                </div>
+            </div>
+
+            <div class="bio-section">
+                <div class="section-label">关 注 领 域</div>
+                <div class="tag-list">
+                    <span class="tag">品牌叙事</span>
+                    <span class="tag">空间感知</span>
+                    <span class="tag">策展实践</span>
+                    <span class="tag">跨文化设计</span>
+                    <span class="tag">手作实验</span>
+                </div>
+            </div>
+
+            <div class="bio-section">
+                <div class="section-label">当 前 在 想</div>
+                <div class="signature-quote">
+                    “将复杂性简化至本质，但绝不剥夺其灵魂。”
+                </div>
+                <div style="margin-top: 0.7rem; font-size:0.9rem; color:#51738f;">
+                    基于杭州 · 远程协作开放
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========= 视频嵌入区域：位于简介下方，独立于图片部分 ========= -->
+    <div class="video-section">
+        <div class="video-header">
+            <span class="video-label">✦ 推荐视频 · 编程的本质</span>
+            <span class="video-note">点击播放 · Bilibili 收藏级</span>
+        </div>
+        <div class="video-wrapper">
+            <!-- 根据用户提供的 B站视频地址进行嵌入式嵌入 (使用标准iframe嵌入方式) 
+                 将 URL 中的 BV 号转为嵌入链接，保留完整观看权限 -->
+            <iframe 
+                src="https://player.bilibili.com/player.html?bvid=BV1AF411s78P&page=1&high_quality=1&autoplay=0"
+                title="B站视频：十分钟学会编程的本质【收藏级】"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+        <div style="font-size: 0.7rem; text-align: right; margin-top: 0.5rem; color: #8dafca;">
+            Credits: 清林云 · 编程本质精讲
+        </div>
+    </div>
+
+    <!-- 底部落款 -->
+    <div class="footer-note">
+        ✦  淡蓝深处 · 美林  ✦
+    </div>
+</div>
+</body>
+</html>
